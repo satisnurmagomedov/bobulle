@@ -20,7 +20,7 @@ var objets = {
 };
 
 function afficher() {
-  diapo.src = "diapos/" + numero + ".webp";
+  diapo.src = numero + ".webp";
 
   var nom = objets[numero];
   if (nom) {
@@ -45,7 +45,7 @@ function afficher() {
 
   // charge la diapo suivante en avance
   if (numero < total) {
-    new Image().src = "diapos/" + (numero + 1) + ".webp";
+    new Image().src = (numero + 1) + ".webp";
   }
 }
 
