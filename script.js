@@ -1,4 +1,4 @@
-// nombre de diapos (1.webp, 2.webp...), à changer si j'en ajoute
+// nb diapos
 var total = 45;
 var numero = 1;
 
@@ -9,8 +9,8 @@ var jeu = document.getElementById("jeu");
 var mot = document.getElementById("mot");
 var neige = document.getElementById("neige");
 
-// les images ajoutées : numéro de la diapo, puis nom du png
-// pour déplacer une image je change juste le numéro
+// items, localisation + nom
+
 var objets = {
   3: "cadeau",
   4: "parchemin",
@@ -21,18 +21,18 @@ var objets = {
   34: "teleporteur"
 };
 
-// diapo où on met la neige
+// fin et neige
 var diapoNeige = 45;
 
-// diapo du jeu du marabout
+// marabou
 var diapoJeu = 28;
 
 
-// affiche la bonne diapo et ce qui va avec
+// affichage diapos
 function afficher() {
   diapo.src = numero + ".webp";
 
-  // image ajoutée ?
+  // item
   var nom = objets[numero];
   if (nom) {
     objet.src = nom + ".png";
@@ -42,28 +42,28 @@ function afficher() {
     objet.hidden = true;
   }
 
-  // bouton démarrer seulement sur la 1
+  // diapo 1
   demarrer.hidden = (numero != 1);
 
-  // mini jeu seulement sur la 28
+  // marabou diapo 28
   jeu.hidden = (numero != diapoJeu);
   if (numero == diapoJeu) {
     mot.focus();
   }
 
-  // neige seulement sur la dernière
+  // neige diapo fin
   neige.innerHTML = "";
   if (numero == diapoNeige) {
     faireNeiger();
   }
 
-  // je charge déjà la suivante pour pas avoir de blanc
+  // suivi des diapos
   if (numero < total) {
     new Image().src = (numero + 1) + ".webp";
   }
 }
 
-// passe à la diapo d'après
+
 function suivante() {
   if (numero < total) {
     numero = numero + 1;
@@ -71,7 +71,7 @@ function suivante() {
   }
 }
 
-// crée les flocons : 80 = nombre de flocons
+// neige
 function faireNeiger() {
   for (var i = 0; i < 80; i++) {
     var flocon = document.createElement("span");
@@ -87,24 +87,23 @@ function faireNeiger() {
 }
 
 
-// clic sur la diapo
+// passer à la suite
 diapo.onclick = function () {
-  // ici on ne peut pas avancer en cliquant sur le fond
+  // clics spécifiques
   if (numero == 1 || numero == diapoJeu) {
     return;
   }
-  // pareil quand il y a le cadeau ou un téléporteur
+
   if (objets[numero] == "cadeau" || objets[numero] == "teleporteur") {
     return;
   }
   suivante();
 };
 
-// clic sur une image ajoutée ou sur le bouton
+
 objet.onclick = suivante;
 demarrer.onclick = suivante;
 
-// quand on appuie sur entrée dans le jeu
 jeu.onsubmit = function (event) {
   event.preventDefault();
 
@@ -112,13 +111,13 @@ jeu.onsubmit = function (event) {
   reponse = reponse.replace("î", "i");
   mot.value = "";
 
-  // si le mot commence par pi on avance, sinon on efface juste
+  // marabou
   if (reponse.startsWith("pi")) {
     suivante();
   }
 };
 
-// je charge les png au début pour qu'ils s'affichent direct
+// items
 var noms = ["cadeau", "parchemin", "teleporteur", "affiche", "dessin"];
 for (var i = 0; i < noms.length; i++) {
   new Image().src = noms[i] + ".png";
