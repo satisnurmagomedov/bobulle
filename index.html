@@ -3,32 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- le titre qui s'affiche dans l'onglet, je peux le changer -->
-<title>L'histoire</title>
-<meta name="description" content="Une histoire de Noël à suivre en cliquant de diapo en diapo.">
+<title>Joyeux Noël Bobulle !</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- tout le jeu est dans cette boite, c'est elle que je réduis dans le css -->
+
 <div id="ecran">
 
-  <!-- la diapo qui change à chaque clic (1.webp, 2.webp...) -->
+    <!--diapo -->
+ 
   <img id="diapo" src="1.webp">
 
-  <!-- l'image qu'on ajoute par dessus (cadeau, parchemin...) -->
+  <!--items -->
+ 
   <img id="objet" hidden>
 
-  <!-- bouton de la diapo 1, je peux changer le texte -->
   <button id="demarrer">Démarrer l'histoire</button>
 
-  <!-- le mini jeu de la diapo 28 -->
+  <!-- Marabou -->
   <form id="jeu" hidden>
-    <p>Mot en Pi ?</p>
+    <p>Mot en Pi ????</p>
     <input type="text" id="mot" autocomplete="off">
   </form>
 
-  <!-- la neige est ajoutée ici par le script -->
+  <!-- fin neige qui tombe -->
   <div id="neige"></div>
 
 </div>
