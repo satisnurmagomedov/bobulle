@@ -1,0 +1,112 @@
+/* le fond noir autour du jeu, je peux changer la couleur */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+/* la taille du jeu : 80vw = 80% de la largeur de la page
+   plus petit = plus de noir autour, plus grand = moins de noir
+   le max-width empêche que ça dépasse en hauteur (garder environ 80vw x 1.78) */
+#ecran {
+  position: relative;
+  width: 80vw;
+  max-width: 142vh;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+#diapo {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ces trois éléments sont centrés au milieu de la diapo */
+#objet, #demarrer, #jeu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#objet {
+  cursor: pointer;
+}
+
+/* largeur de chaque image, en % de la diapo (je peux les changer) */
+.cadeau { width: 25%; }
+.parchemin { width: 74%; }
+.affiche { width: 31%; transition: transform 0.3s; }
+.dessin { width: 65%; transition: transform 0.3s; }
+.teleporteur { width: 18%; animation: tremble 0.3s infinite; }
+
+/* grossit quand la souris passe dessus (le scale = la taille, 1.25 = 25% plus gros) */
+#objet.affiche:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+#objet.dessin:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* le téléporteur qui tremble, plus les chiffres sont grands plus ça tremble */
+@keyframes tremble {
+  0%   { transform: translate(-50%, -50%); }
+  25%  { transform: translate(-52%, -49%); }
+  50%  { transform: translate(-49%, -52%); }
+  75%  { transform: translate(-48%, -50%); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* bouton et boite du jeu, style gris des vieux ordinateurs */
+#demarrer, #jeu {
+  background: silver;
+  border: 3px outset white;
+  color: black;
+}
+
+#demarrer {
+  padding: 10px 24px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#demarrer:active {
+  border-style: inset;
+}
+
+#jeu {
+  padding: 10px 30px 20px;
+  text-align: center;
+  font-size: 20px;
+}
+
+#mot {
+  font-size: 18px;
+  padding: 5px;
+}
+
+/* la neige passe devant la diapo mais on peut cliquer à travers */
+#neige {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flocon {
+  position: absolute;
+  top: -10%;
+  color: white;
+  animation: tombe linear infinite;
+}
+
+@keyframes tombe {
+  to { top: 110%; }
+}
